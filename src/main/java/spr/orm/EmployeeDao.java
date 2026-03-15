@@ -6,7 +6,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 public class EmployeeDao {
     private HibernateTemplate hibtemplate;
-
     public void setHibtemplate(HibernateTemplate hibtemplate){
         this.hibtemplate=hibtemplate;
     }
@@ -19,4 +18,13 @@ public class EmployeeDao {
         Integer i=(Integer) this.hibtemplate.save(employee);
         return i;
     }
+
+    // for getting single data from db
+    public Employee getEmp(int Emp_id){
+        Employee employee=this.hibtemplate.get(Employee.class, Emp_id);
+        return employee;
+    }
+
+    // for getting all the data from db
+    
 }
