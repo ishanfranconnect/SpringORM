@@ -1,12 +1,10 @@
 package spr.orm;
-
-
 import java.util.List;
-
 import org.springframework.orm.hibernate5.HibernateTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
 public class EmployeeDao {
+
     private HibernateTemplate hibtemplate;
     public void setHibtemplate(HibernateTemplate hibtemplate){
         this.hibtemplate=hibtemplate;
@@ -33,7 +31,11 @@ public class EmployeeDao {
         return loadAll;
     }
 
-    
-
+    // deleting the data from db
+    @Transactional
+    public void delete(int Emp_id){
+        Employee employee=this.hibtemplate.get(Employee.class, Emp_id);
+        this.hibtemplate.delete(employee);
+    }
 
 }
