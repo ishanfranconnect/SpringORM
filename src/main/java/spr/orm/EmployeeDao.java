@@ -1,6 +1,8 @@
 package spr.orm;
 
 
+import java.util.List;
+
 import org.springframework.orm.hibernate5.HibernateTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,5 +28,12 @@ public class EmployeeDao {
     }
 
     // for getting all the data from db
+    public List<Employee> getAllData(){
+        List<Employee> loadAll=this.hibtemplate.loadAll(Employee.class);
+        return loadAll;
+    }
+
     
+
+
 }
